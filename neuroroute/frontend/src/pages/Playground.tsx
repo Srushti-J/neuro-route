@@ -119,7 +119,7 @@ export default function Playground() {
         <div className="space-y-4 xl:col-span-3">
           {!id ? <Card><Empty title="Run a request to see the answer and execution trace" hint="Use a demo chip, or upload a document and ask about it." /></Card> : (
             <>
-              <Card title="Answer" right={<>{r && <Badge tone={r.success ? 'good' : 'warn'}>{r.success ? 'accepted' : 'low confidence / failed'}</Badge>}{running && <Badge tone="info">{stream.phase}</Badge>}</>}>
+              <Card title="Answer" right={<>{r && <Badge tone={r.accepted ? 'good' : r.success ? 'warn' : 'bad'}>{r.accepted ? 'accepted' : r.success ? 'answered · low confidence' : 'failed'}</Badge>}{running && <Badge tone="info">{stream.phase}</Badge>}</>}>
                 {r ? <Answer text={r.answer} /> : stream.error ? <ErrorBox error={stream.error} /> : <div className="flex items-center gap-2 py-8 text-sm text-mute"><StatusDot s="RUNNING" />Executing… see live trace below.</div>}
                 {r && (
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3">
@@ -141,7 +141,7 @@ export default function Playground() {
                   <Stat label="Tokens" value={fmtNum(b.total_tokens)} sub={b.tokens_estimated ? 'includes estimates' : 'provider-reported'} />
                   <Stat label="API cost" value={fmtCost(b.api_cost_usd)} sub="configured pricing" />
                   <Stat label="Model calls" value={b.model_calls} sub={`limit ${b.limits.calls}`} />
-                  <Stat label="Escalations" value={r.escalations.length} />
+                  <Stat label="Escalations" value={r.escalations.filter((e) => e.type === 'escalation').length} sub="confidence-driven" />
                   <div className="card px-4 py-3"><div className="label">Budget used</div><div className="mt-2"><Meter value={b.budget_consumed} tone={b.budget_consumed > 0.8 ? 'rose' : 'accent'} /></div><div className="mt-1 text-xs text-mute">{(b.budget_consumed * 100).toFixed(0)}%</div></div>
                 </div>
               )}
@@ -150,6 +150,11 @@ export default function Playground() {
                 <Card title="Execution details" right={<Badge>{r.route.pathway}</Badge>}>
                   <details open><summary className="cursor-pointer text-xs text-mute">Why this pathway</summary>
                     <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink/85">{r.route.reasons.map((x, i) => <li key={i}>{x}</li>)}</ul></details>
+                  {r.model_calls.some((c) => !c.ok) && (
+                    <div className="mt-3 space-y-1.5"><div className="label text-rose">Failed model calls (fallback triggered)</div>
+                      {r.model_calls.filter((c) => !c.ok).map((c, i) => <div key={i} className="rounded-lg border border-rose/30 bg-rose/5 p-2 text-xs"><span className="font-mono text-rose">{c.model}</span> — {c.error}</div>)}
+                    </div>
+                  )}
                   <div className="mt-3 text-xs text-mute">Termination: <span className="text-ink/90">{r.termination_reason}</span></div>
                   {r.tools.length > 0 && <div className="mt-3 space-y-1.5">{r.tools.map((t, i) => <div key={i} className="rounded-lg border border-line bg-bg/50 p-2 text-xs"><span className="font-mono text-accent">{t.tool}</span> · {t.success ? t.output_summary : <span className="text-rose">{t.error}</span>} · {fmtMs(t.duration_ms)}</div>)}</div>}
                   {r.retrieval.length > 0 && <div className="mt-3 space-y-1.5"><div className="label">Retrieved passages</div>{r.retrieval.map((h, i) => <div key={i} className="rounded-lg border border-line bg-bg/50 p-2 text-xs"><div className="mb-1 flex justify-between text-mute"><span>[{i + 1}] {h.doc} · chunk {h.chunk}</span><span>relevance {h.score.toFixed(2)}</span></div>{h.text}</div>)}</div>}

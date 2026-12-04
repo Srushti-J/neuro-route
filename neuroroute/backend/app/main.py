@@ -66,7 +66,7 @@ def build_engine() -> Engine:
     if S.mock_mode:
         providers = {"ollama": MockProvider("ollama", {}), "gemini": MockProvider("gemini", {})}
     else:
-        providers = {"ollama": OllamaProvider(S.ollama_base_url), "gemini": GeminiProvider(S.gemini_api_key)}
+        providers = {"ollama": OllamaProvider(S.ollama_base_url), "gemini": GeminiProvider(S.gemini_api_key, S.gemini_thinking_headroom)}
     return Engine(S, reg, providers, ToolRegistry(WebSearchTool(S.search_provider, S.search_api_key)),
                   make_retriever(), Optimizer(S.database_path, S.min_observations, S.adaptive_enabled))
 
@@ -264,12 +264,13 @@ async def overview(request: Request):
             "total_tokens": sum(r["budget"]["total_tokens"] for r in rs),
             "total_cost_usd": round(sum(r["budget"]["api_cost_usd"] for r in rs), 6),
             "success_rate": round(sum(r["success"] for r in rs) / n, 3),
-            "escalation_rate": round(sum(1 for r in rs if r["escalations"]) / n, 3),
+            "escalation_rate": round(sum(1 for r in rs if any(e["type"] == "escalation" for e in r["escalations"])) / n, 3),
+            "fallback_rate": round(sum(1 for r in rs if any(e["type"] == "fallback" for e in r["escalations"])) / n, 3),
             "verification_rate": round(sum(1 for r in rs if (r["confidence"] or {}).get("status") in ("VERIFIED", "PARTIALLY_VERIFIED")) / n, 3),
             "by_complexity": by(lambda r: r["complexity"]["category"]), "model_usage": models_used, "tool_usage": tools,
             "routing_distribution": by(lambda r: r["route"]["pathway"] if r["route"] else "failed"),
             "series": [{"request_id": r["request_id"], "created_at": r.get("created_at"), "latency_s": r["latency_s"], "tokens": r["budget"]["total_tokens"],
-                        "cost_usd": r["budget"]["api_cost_usd"], "escalated": bool(r["escalations"])} for r in rs]}
+                        "cost_usd": r["budget"]["api_cost_usd"], "escalated": any(e["type"] == "escalation" for e in r["escalations"])} for r in rs]}
 
 
 @app.get("/api/analytics/performance")

@@ -12,8 +12,10 @@ BASE = "https://generativelanguage.googleapis.com/v1beta"
 class GeminiProvider(Provider):
     name = "gemini"
 
-    def __init__(self, api_key: str | None):
+    def __init__(self, api_key: str | None, thinking_headroom: int = 2048):
         self.api_key = api_key
+        # Gemini 3 "thinking" tokens count against maxOutputTokens; leave room so visible answers are not cut off.
+        self.thinking_headroom = thinking_headroom
 
     async def health(self) -> dict:
         if not self.api_key:
@@ -36,7 +38,7 @@ class GeminiProvider(Provider):
         parts = [{"text": prompt}] + [{"inlineData": {"mimeType": a.mime, "data": base64.b64encode(a.data).decode()}}
                                       for a in attachments or [] if a.kind in ("image", "audio")]
         body = {"contents": [{"role": "user", "parts": parts}],
-                "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.2}}
+                "generationConfig": {"maxOutputTokens": max_tokens + self.thinking_headroom, "temperature": 0.2}}
         if system:
             body["systemInstruction"] = {"parts": [{"text": system}]}
         t0 = time.perf_counter()
@@ -62,7 +64,10 @@ class GeminiProvider(Provider):
             raise ProviderError(self.name, f"empty/blocked response: {str(d)[:200]}", "empty")
         u = d.get("usageMetadata", {})
         in_t, out_t = u.get("promptTokenCount"), u.get("candidatesTokenCount")
+        if out_t is not None:
+            out_t += u.get("thoughtsTokenCount") or 0   # thinking tokens are billed as output
         est = in_t is None or out_t is None
+        finish = d["candidates"][0].get("finishReason")
         return GenResult(text, self.name, model, in_t if in_t is not None else estimate_tokens(prompt + system),
                          out_t if out_t is not None else estimate_tokens(text),
-                         (time.perf_counter() - t0) * 1000, tokens_estimated=est)
+                         (time.perf_counter() - t0) * 1000, tokens_estimated=est, finish_reason=finish)

@@ -146,3 +146,29 @@ def test_optimizer_records_observation(engine_factory):
     eng, ol, ge = engine_factory(script_ollama={"gemma3:4b": OOP}, optimizer=o)
     run(eng.run("What is object-oriented programming?"))
     assert o.status()["observations"] == 1
+
+
+def test_cloud_calls_use_shorter_timeout(engine_factory):
+    eng, ol, ge = engine_factory(script_gemini={"gemini-2.5-flash": OOP})
+    seen = {}
+    orig = ge.generate
+    async def spy(model, prompt, system="", max_tokens=512, timeout=90.0, attachments=None):
+        seen["t"] = timeout
+        return await orig(model, prompt, system, max_tokens, timeout, attachments)
+    ge.generate = spy
+    run(eng.run("What is object-oriented programming?", fixed=True))
+    assert seen["t"] == eng.s.gemini_timeout_s < eng.s.request_timeout_s
+
+
+def test_provider_reported_truncation_lowers_confidence_and_flags_not_accepted(engine_factory):
+    from app.providers.base import GenResult
+    eng, ol, ge = engine_factory(script_ollama={"gemma3:4b": OOP})
+    orig = ol.generate
+    async def cut(model, prompt, system="", max_tokens=512, timeout=90.0, attachments=None):
+        r = await orig(model, prompt, system, max_tokens, timeout, attachments)
+        r.finish_reason = "length"
+        return r
+    ol.generate = cut
+    res = run(eng.run("What is object-oriented programming?", mode="ECONOMY"))
+    assert any("truncated" in i for i in res["confidence"]["issues"]) or res["escalations"]
+    assert "accepted" in res

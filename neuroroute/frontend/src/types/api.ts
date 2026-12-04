@@ -107,6 +107,7 @@ export interface ExecutionResult {
   mode: Mode
   answer: string
   success: boolean
+  accepted?: boolean
   analysis?: {
     category: string
     modality: string
@@ -191,6 +192,7 @@ export interface Overview {
   total_cost_usd?: number
   success_rate?: number
   escalation_rate?: number
+  fallback_rate?: number
   verification_rate?: number
   by_complexity?: Record<string, number>
   model_usage?: Record<string, number>

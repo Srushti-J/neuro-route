@@ -32,7 +32,7 @@ async def main(a):
     s = Settings.from_env()
     if s.mock_mode:
         sys.exit("MOCK_MODE=1 is set; refusing to produce benchmark numbers from canned responses.")
-    eng = Engine(s, default_registry(s), {"ollama": OllamaProvider(s.ollama_base_url), "gemini": GeminiProvider(s.gemini_api_key)},
+    eng = Engine(s, default_registry(s), {"ollama": OllamaProvider(s.ollama_base_url), "gemini": GeminiProvider(s.gemini_api_key, s.gemini_thinking_headroom)},
                  ToolRegistry(WebSearchTool(s.search_provider, s.search_api_key)), make_retriever(), Optimizer(":memory:"))
     health = await eng.refresh_health()
     avail = {k: m.available for k, m in eng.registry.models.items()}

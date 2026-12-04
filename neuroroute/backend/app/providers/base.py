@@ -32,6 +32,7 @@ class GenResult:
     output_tokens: int
     latency_ms: float
     tokens_estimated: bool = False     # True when the provider did not report usage
+    finish_reason: str | None = None   # provider-reported stop reason (e.g. STOP, MAX_TOKENS, length)
 
 
 def estimate_tokens(text: str) -> int:

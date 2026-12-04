@@ -51,4 +51,4 @@ class OllamaProvider(Provider):
         est = in_t is None or out_t is None
         return GenResult(text, self.name, model, in_t if in_t is not None else estimate_tokens(prompt + system),
                          out_t if out_t is not None else estimate_tokens(text),
-                         (d.get("total_duration") or 0) / 1e6, tokens_estimated=est)
+                         (d.get("total_duration") or 0) / 1e6, tokens_estimated=est, finish_reason=d.get("done_reason"))

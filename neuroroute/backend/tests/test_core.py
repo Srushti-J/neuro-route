@@ -321,3 +321,16 @@ def test_chunking_and_retrieval():
     assert hits and hits[0].chunk.doc == "ml.txt" and 0 < hits[0].score <= 1
     assert r.search("zzzz qqqq") == []
     assert all(len(c) <= 1100 for c in chunk_text("word " * 2000))
+
+
+def test_dotenv_loader_reads_file_and_env_wins(tmp_path, monkeypatch):
+    from app.config import Settings, load_dotenv_file
+    f = tmp_path / ".env"
+    f.write_text('﻿# comment\nGEMINI_MODEL="gemini-4-hydrogen"\nGEMINI_PRICE_IN_PER_M=1.5\nOLLAMA_BASE_URL=http://x:1\n', encoding="utf-8")
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.delenv("GEMINI_PRICE_IN_PER_M", raising=False)
+    monkeypatch.setenv("OLLAMA_BASE_URL", "http://already-set:2")
+    keys = load_dotenv_file(f)
+    assert "GEMINI_MODEL" in keys and "OLLAMA_BASE_URL" not in keys
+    s = Settings.from_env()
+    assert s.gemini_model == "gemini-4-hydrogen" and s.gemini_price_in == 1.5 and s.ollama_base_url == "http://already-set:2"

@@ -30,7 +30,7 @@ export default function Overview() {
       <Stat label="Avg confidence" value={o.avg_confidence != null ? o.avg_confidence.toFixed(2) : '—'} sub="heuristic, uncalibrated" />
       <Stat label="Tokens" value={compact(o.total_tokens ?? 0)} sub="provider-reported or flagged est." />
       <Stat label="API cost" value={fmtCost(o.total_cost_usd)} sub="local models: no spend" />
-      <Stat label="Success rate" value={fmtPct(o.success_rate)} tone={(o.success_rate ?? 0) >= 0.8 ? 'good' : 'warn'} sub={`${fmtPct(o.escalation_rate)} escalated`} />
+      <Stat label="Success rate" value={fmtPct(o.success_rate)} tone={(o.success_rate ?? 0) >= 0.8 ? 'good' : 'warn'} sub={`${fmtPct(o.escalation_rate)} escalated · ${fmtPct(o.fallback_rate)} had model failures`} />
     </div>
   )
 
@@ -109,7 +109,8 @@ export default function Overview() {
             <Card title="Tool usage & escalation">
               <div className="space-y-3 text-sm">
                 {entries(o.tool_usage).length ? entries(o.tool_usage).map((t) => <div key={t.name} className="flex justify-between"><span className="font-mono">{t.name}</span><span className="text-mute">{t.value}×</span></div>) : <div className="text-mute">No tools invoked yet.</div>}
-                <div className="border-t border-line pt-3"><div className="mb-1 flex justify-between text-xs"><span>Escalation frequency</span><span>{fmtPct(o.escalation_rate)}</span></div><Meter value={o.escalation_rate ?? 0} tone="amber" /></div>
+                <div className="border-t border-line pt-3"><div className="mb-1 flex justify-between text-xs"><span>Escalation frequency (confidence-driven)</span><span>{fmtPct(o.escalation_rate)}</span></div><Meter value={o.escalation_rate ?? 0} tone="amber" /></div>
+                <div><div className="mb-1 flex justify-between text-xs"><span>Requests with model failures (fallback)</span><span>{fmtPct(o.fallback_rate)}</span></div><Meter value={o.fallback_rate ?? 0} tone="rose" /></div>
                 <div><div className="mb-1 flex justify-between text-xs"><span>Verification success</span><span>{fmtPct(o.verification_rate)}</span></div><Meter value={o.verification_rate ?? 0} tone="sky" /></div>
               </div>
             </Card>

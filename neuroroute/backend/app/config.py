@@ -3,6 +3,28 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
+
+
+def load_dotenv_file(path: Path | None = None) -> list[str]:
+    """Minimal .env loader (no dependency). Real environment variables win over the file.
+    Returns the keys it set, so startup can log what was loaded."""
+    path = path or Path(__file__).resolve().parent.parent / ".env"
+    loaded: list[str] = []
+    if not path.exists():
+        return loaded
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k, v = k.strip(), v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+            v = v[1:-1]
+        if k and k not in os.environ:
+            os.environ[k] = v
+            loaded.append(k)
+    return loaded
 
 
 def _f(name: str, default: float) -> float:
@@ -22,7 +44,9 @@ class Settings:
     gemma_model: str = "gemma3:4b"
     qwen_model: str = "qwen2.5-coder:7b"
     mock_mode: bool = False
-    request_timeout_s: float = 90.0
+    request_timeout_s: float = 90.0        # local (Ollama) calls
+    gemini_thinking_headroom: int = 2048
+    gemini_timeout_s: float = 40.0         # cloud calls fail fast so one hang cannot eat the whole budget
 
     # Pricing (USD per 1M tokens). These are CONFIGURABLE ESTIMATES, not live prices.
     gemini_price_in: float = 0.30
@@ -57,6 +81,7 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
+        load_dotenv_file()
         return cls(
             gemini_api_key=os.getenv("GEMINI_API_KEY") or None,
             gemini_model=os.getenv("GEMINI_MODEL", cls.gemini_model),
@@ -65,6 +90,8 @@ class Settings:
             qwen_model=os.getenv("QWEN_MODEL", cls.qwen_model),
             mock_mode=os.getenv("MOCK_MODE", "0") == "1",
             request_timeout_s=_f("REQUEST_TIMEOUT_S", cls.request_timeout_s),
+            gemini_thinking_headroom=_i("GEMINI_THINKING_HEADROOM", cls.gemini_thinking_headroom),
+            gemini_timeout_s=_f("GEMINI_TIMEOUT_S", cls.gemini_timeout_s),
             gemini_price_in=_f("GEMINI_PRICE_IN_PER_M", cls.gemini_price_in),
             gemini_price_out=_f("GEMINI_PRICE_OUT_PER_M", cls.gemini_price_out),
             complexity_low_max=_i("COMPLEXITY_LOW_MAX", cls.complexity_low_max),

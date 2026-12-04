@@ -73,7 +73,8 @@ class Engine:
             raise ProviderError("budget", halt, "budget")
         spec = self.registry.get(key)
         provider = self.providers[spec.provider]
-        timeout = min(self.s.request_timeout_s, max(1.0, budget.max_seconds - budget.elapsed_s))
+        per_call = self.s.gemini_timeout_s if spec.provider == "gemini" else self.s.request_timeout_s
+        timeout = min(per_call, max(1.0, budget.max_seconds - budget.elapsed_s))
         max_tokens = max(32, min(max_tokens, budget.remaining_tokens or 32))
         t0 = time.perf_counter()
         try:
@@ -289,7 +290,8 @@ class Engine:
                 cited=bool(re.search(r"\[\d+\]", text)), tool_values=calc_values or None,
                 verifier_verdict=verdict, verifier_issues=vissues, search_unavailable=search_unavailable,
                 accept=self.s.accept_threshold, uncertain=self.s.uncertain_threshold,
-                truncated=gen.output_tokens >= plan.max_output_tokens * 0.98)
+                truncated=(gen.finish_reason in ("MAX_TOKENS", "length") if gen.finish_reason is not None
+                           else gen.output_tokens >= plan.max_output_tokens * 0.98))
             graph.finish(cid, "COMPLETED", f"{conf.score:.2f} {conf.status}", score=conf.score)
             await emit("confidence_evaluated", cid, **conf.to_dict())
             final_text, final_conf = text, conf
@@ -333,7 +335,7 @@ class Engine:
         used = [x for x in attempts if x.get("ok")]
         result = {
             "request_id": rid, "question": question, "pipeline": "fixed" if fixed else "neuroroute", "mode": mode,
-            "answer": answer, "success": success,
+            "answer": answer, "success": success, "accepted": termination.startswith("accepted"),
             "analysis": {"category": a.category, "modality": a.modality, "has_image": a.has_image, "has_audio": a.has_audio, "needs_freshness": a.needs_freshness,
                          "needs_math": a.needs_math, "has_document": a.has_document, "subtasks": a.subtasks,
                          "output_format": a.output_format, "intent": a.intent, "signals": a.signals},
