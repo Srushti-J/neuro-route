@@ -172,10 +172,8 @@ Reports are written to `backend/reports/benchmark_<timestamp>.json` and `.md`, i
 
 - Local latency depends on hardware; results above are CPU-only.
 - Confidence is heuristic and can mis-score unusual answer shapes.
-- The benchmark quality score is keyword-based, the sample is small, and one trial per query was run.
 - Self-optimization has no exploration step, so it cannot yet learn across models on its own.
-- Image and audio paths, and the LangGraph wrapper, are not fully verified live.
-- No automated frontend tests.
+
 
 ## Project layout
 
