@@ -20,8 +20,8 @@ All numbers below come from real runs on a **CPU-only Windows laptop** (no GPU),
 | Avg API cost per query | $0.000651 | $0.000288 | $0.00067 | $0.00004 |
 | Quality (0 to 1) | 0.967 | 1.000 | 0.967 | 0.972 |
 | Avg latency | 28.1 s | 36.7 s | 18.9 s | 29.0 s |
-| Avg tokens | 380.7 | 460.2 | 377 | 326 |
-| Task success | 90% | 93% | 93% | 87% |
+| Avg tokens | 380.7 | 320.2 | 377 | 326 |
+| Task success | 90% | 93% | 93% | 93% |
 
 **How to read this honestly**
 
