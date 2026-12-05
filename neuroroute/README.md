@@ -35,7 +35,6 @@ Terminal 2 — frontend (from repo root):
 ```powershell
 cd frontend
 npm install
-npm run lint
 npm run build      # tsc + vite production build
 npm run dev        # http://localhost:5173  (proxies /api to 127.0.0.1:8000)
 ```

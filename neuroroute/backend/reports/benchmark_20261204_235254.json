@@ -1,0 +1,1349 @@
+{
+  "availability": {
+    "gemma": true,
+    "qwen": true,
+    "gemini": true
+  },
+  "health": {
+    "ollama": {
+      "ok": true,
+      "models": [
+        "qwen2.5-coder:7b",
+        "gemma3:4b",
+        "gemma:2b"
+      ],
+      "error": null
+    },
+    "gemini": {
+      "ok": true,
+      "models": [
+        "models/gemini-2.5-flash-preview-tts",
+        "models/gemini-2.5-pro-preview-tts",
+        "models/gemma-4-26b-a4b-it",
+        "models/gemma-4-31b-it",
+        "models/gemini-flash-latest",
+        "models/gemini-flash-lite-latest",
+        "models/gemini-pro-latest",
+        "models/gemini-2.5-pro",
+        "models/gemini-2.5-flash",
+        "models/gemini-2.5-flash-lite",
+        "models/gemini-2.5-flash-image",
+        "models/gemini-3-flash-preview",
+        "models/gemini-3.1-pro-preview",
+        "models/gemini-3.1-pro-preview-customtools",
+        "models/gemini-3.1-flash-lite-preview",
+        "models/gemini-3.1-flash-lite",
+        "models/gemini-3-pro-image-preview",
+        "models/gemini-3-pro-image",
+        "models/nano-banana-pro-preview",
+        "models/gemini-3.1-flash-image-preview"
+      ],
+      "error": null
+    }
+  },
+  "result": {
+    "mode": "BALANCED",
+    "trials": 1,
+    "queries": 30,
+    "fixed_model": "gemini",
+    "fixed": {
+      "n": 30,
+      "quality": 0.967,
+      "latency_s": 28.085,
+      "tokens": 380.7,
+      "cost_usd": 0.000651,
+      "success_rate": 0.9,
+      "escalation_rate": 0.433,
+      "verified_rate": 0.333
+    },
+    "neuroroute": {
+      "n": 30,
+      "quality": 1.0,
+      "latency_s": 36.687,
+      "tokens": 460.2,
+      "cost_usd": 0.000288,
+      "success_rate": 0.933,
+      "escalation_rate": 0.467,
+      "verified_rate": 0.4
+    },
+    "summary": {
+      "latency_reduction_pct": -30.6,
+      "token_reduction_pct": -20.9,
+      "cost_reduction_pct": 55.8,
+      "quality_change_pct": 3.4,
+      "success_rate_change_pct": 3.7,
+      "note": "Negative latency/token/cost reduction means NeuroRoute was worse on that metric."
+    },
+    "by_category": {
+      "code": {
+        "fixed": {
+          "n": 5,
+          "quality": 1.0,
+          "latency_s": 10.26,
+          "tokens": 511.6,
+          "cost_usd": 0.001403,
+          "success_rate": 1.0,
+          "escalation_rate": 0.0,
+          "verified_rate": 1.0
+        },
+        "neuroroute": {
+          "n": 5,
+          "quality": 1.0,
+          "latency_s": 47.031,
+          "tokens": 298.0,
+          "cost_usd": 0.0,
+          "success_rate": 1.0,
+          "escalation_rate": 0.0,
+          "verified_rate": 1.0
+        }
+      },
+      "document": {
+        "fixed": {
+          "n": 8,
+          "quality": 1.0,
+          "latency_s": 17.68,
+          "tokens": 305.0,
+          "cost_usd": 0.0,
+          "success_rate": 1.0,
+          "escalation_rate": 1.0,
+          "verified_rate": 0.0
+        },
+        "neuroroute": {
+          "n": 8,
+          "quality": 1.0,
+          "latency_s": 27.84,
+          "tokens": 868.6,
+          "cost_usd": 0.000768,
+          "success_rate": 0.875,
+          "escalation_rate": 0.875,
+          "verified_rate": 0.125
+        }
+      },
+      "general": {
+        "fixed": {
+          "n": 9,
+          "quality": 0.889,
+          "latency_s": 60.201,
+          "tokens": 414.4,
+          "cost_usd": 0.000647,
+          "success_rate": 0.889,
+          "escalation_rate": 0.444,
+          "verified_rate": 0.0
+        },
+        "neuroroute": {
+          "n": 9,
+          "quality": 1.0,
+          "latency_s": 49.874,
+          "tokens": 379.1,
+          "cost_usd": 0.000228,
+          "success_rate": 1.0,
+          "escalation_rate": 0.111,
+          "verified_rate": 0.111
+        }
+      },
+      "math": {
+        "fixed": {
+          "n": 4,
+          "quality": 1.0,
+          "latency_s": 9.902,
+          "tokens": 186.0,
+          "cost_usd": 0.000334,
+          "success_rate": 0.5,
+          "escalation_rate": 0.25,
+          "verified_rate": 1.0
+        },
+        "neuroroute": {
+          "n": 4,
+          "quality": 1.0,
+          "latency_s": 14.82,
+          "tokens": 261.0,
+          "cost_usd": 0.000114,
+          "success_rate": 0.75,
+          "escalation_rate": 1.0,
+          "verified_rate": 1.0
+        }
+      },
+      "summarization": {
+        "fixed": {
+          "n": 4,
+          "quality": 1.0,
+          "latency_s": 17.098,
+          "tokens": 487.0,
+          "cost_usd": 0.00134,
+          "success_rate": 1.0,
+          "escalation_rate": 0.0,
+          "verified_rate": 0.25
+        },
+        "neuroroute": {
+          "n": 4,
+          "quality": 1.0,
+          "latency_s": 33.648,
+          "tokens": 228.0,
+          "cost_usd": 0.0,
+          "success_rate": 1.0,
+          "escalation_rate": 0.5,
+          "verified_rate": 0.25
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "gen1",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 4.39,
+        "tokens": 612,
+        "tokens_estimated": false,
+        "cost_usd": 0.001761,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 1.0,
+        "request_id": "6f2299fb3036"
+      },
+      {
+        "id": "gen1",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 18.235,
+        "tokens": 178,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 1.0,
+        "request_id": "065fdb8599c6"
+      },
+      {
+        "id": "gen2",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 8.687,
+        "tokens": 54,
+        "tokens_estimated": false,
+        "cost_usd": 8.7e-05,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.85,
+        "request_id": "176464ae6273"
+      },
+      {
+        "id": "gen2",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 30.36,
+        "tokens": 50,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 1.0,
+        "request_id": "3e83a336d7ca"
+      },
+      {
+        "id": "gen3",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 11.515,
+        "tokens": 539,
+        "tokens_estimated": false,
+        "cost_usd": 0.001545,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 1.0,
+        "request_id": "fefd56819b07"
+      },
+      {
+        "id": "gen3",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 11.563,
+        "tokens": 95,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 1.0,
+        "request_id": "118c7b05fa4f"
+      },
+      {
+        "id": "gen4",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 4.515,
+        "tokens": 168,
+        "tokens_estimated": false,
+        "cost_usd": 0.000432,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.85,
+        "request_id": "026822e3f43d"
+      },
+      {
+        "id": "gen4",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 2.797,
+        "tokens": 53,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 0.85,
+        "request_id": "02bae24de80f"
+      },
+      {
+        "id": "gen5",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 18.203,
+        "tokens": 694,
+        "tokens_estimated": false,
+        "cost_usd": 0.001997,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.875,
+        "request_id": "53c3fe934412"
+      },
+      {
+        "id": "gen5",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 17.735,
+        "tokens": 168,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 1.0,
+        "request_id": "3a33e70bbe5e"
+      },
+      {
+        "id": "sum1",
+        "category": "summarization",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 28.14,
+        "tokens": 411,
+        "tokens_estimated": false,
+        "cost_usd": 0.00103,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 1.0,
+        "request_id": "7c7923a3e5a3"
+      },
+      {
+        "id": "sum1",
+        "category": "summarization",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 7.516,
+        "tokens": 128,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 0.873,
+        "request_id": "34a6fe6065f2"
+      },
+      {
+        "id": "sum2",
+        "category": "summarization",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 12.969,
+        "tokens": 389,
+        "tokens_estimated": false,
+        "cost_usd": 0.001084,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.6,
+        "request_id": "ca72466ff700"
+      },
+      {
+        "id": "sum2",
+        "category": "summarization",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 46.125,
+        "tokens": 295,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b",
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.8,
+        "request_id": "63aca907805a"
+      },
+      {
+        "id": "sum3",
+        "category": "summarization",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 14.297,
+        "tokens": 770,
+        "tokens_estimated": false,
+        "cost_usd": 0.002193,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.881,
+        "request_id": "3aeae666fd6b"
+      },
+      {
+        "id": "sum3",
+        "category": "summarization",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 55.265,
+        "tokens": 319,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.881,
+        "request_id": "f5626bd1588a"
+      },
+      {
+        "id": "sum4",
+        "category": "summarization",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 12.985,
+        "tokens": 378,
+        "tokens_estimated": false,
+        "cost_usd": 0.001054,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.7,
+        "request_id": "49059e5c1775"
+      },
+      {
+        "id": "sum4",
+        "category": "summarization",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 25.687,
+        "tokens": 170,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b",
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.7,
+        "request_id": "09c7cd007e76"
+      },
+      {
+        "id": "code1",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 11.375,
+        "tokens": 531,
+        "tokens_estimated": false,
+        "cost_usd": 0.001453,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.918,
+        "request_id": "684854526819"
+      },
+      {
+        "id": "code1",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 41.844,
+        "tokens": 267,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.996,
+        "request_id": "1b850ea7a477"
+      },
+      {
+        "id": "code2",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 7.375,
+        "tokens": 280,
+        "tokens_estimated": false,
+        "cost_usd": 0.00072,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.869,
+        "request_id": "1764ca1d66d1"
+      },
+      {
+        "id": "code2",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 21.015,
+        "tokens": 163,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 1.0,
+        "request_id": "1e56a6fcfd2e"
+      },
+      {
+        "id": "code3",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 5.079,
+        "tokens": 588,
+        "tokens_estimated": false,
+        "cost_usd": 0.001636,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.857,
+        "request_id": "baf9ab997a9b"
+      },
+      {
+        "id": "code3",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 56.687,
+        "tokens": 362,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 1.0,
+        "request_id": "bb911bb2353f"
+      },
+      {
+        "id": "code4",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 14.375,
+        "tokens": 614,
+        "tokens_estimated": false,
+        "cost_usd": 0.001705,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.872,
+        "request_id": "26cb2c555b89"
+      },
+      {
+        "id": "code4",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 44.672,
+        "tokens": 305,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 1.0,
+        "request_id": "5cc25f4c8e67"
+      },
+      {
+        "id": "code5",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 13.094,
+        "tokens": 545,
+        "tokens_estimated": false,
+        "cost_usd": 0.001502,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 1.0,
+        "request_id": "a40ba089c028"
+      },
+      {
+        "id": "code5",
+        "category": "code",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 70.937,
+        "tokens": 393,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 1.0,
+        "request_id": "e5bf7f8d160e"
+      },
+      {
+        "id": "math1",
+        "category": "math",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 10.781,
+        "tokens": 247,
+        "tokens_estimated": false,
+        "cost_usd": 0.000536,
+        "success": true,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.612,
+        "request_id": "da1483d71dfb"
+      },
+      {
+        "id": "math1",
+        "category": "math",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 26.109,
+        "tokens": 432,
+        "tokens_estimated": false,
+        "cost_usd": 0.000455,
+        "success": true,
+        "escalated": true,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/gemma3:4b",
+          "ollama/qwen2.5-coder:7b",
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.612,
+        "request_id": "3c49d6a5ee27"
+      },
+      {
+        "id": "math2",
+        "category": "math",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 11.968,
+        "tokens": 206,
+        "tokens_estimated": false,
+        "cost_usd": 0.000425,
+        "success": false,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.471,
+        "request_id": "db864914d4f9"
+      },
+      {
+        "id": "math2",
+        "category": "math",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 11.438,
+        "tokens": 198,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": false,
+        "escalated": true,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/gemma3:4b",
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.471,
+        "request_id": "3e248f9f3789"
+      },
+      {
+        "id": "math3",
+        "category": "math",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 6.812,
+        "tokens": 101,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.658,
+        "request_id": "2cf0013db141"
+      },
+      {
+        "id": "math3",
+        "category": "math",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 7.703,
+        "tokens": 195,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/gemma3:4b",
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.658,
+        "request_id": "b9fe01542f54"
+      },
+      {
+        "id": "math4",
+        "category": "math",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 10.047,
+        "tokens": 190,
+        "tokens_estimated": false,
+        "cost_usd": 0.000375,
+        "success": false,
+        "escalated": false,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.383,
+        "request_id": "849c6c5d3de9"
+      },
+      {
+        "id": "math4",
+        "category": "math",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 14.031,
+        "tokens": 219,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "PARTIALLY_VERIFIED",
+        "models": [
+          "ollama/gemma3:4b",
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.667,
+        "request_id": "3712c7219c18"
+      },
+      {
+        "id": "doc1",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 33.282,
+        "tokens": 325,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.709,
+        "request_id": "d77e38ab0159"
+      },
+      {
+        "id": "doc1",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 71.609,
+        "tokens": 2471,
+        "tokens_estimated": false,
+        "cost_usd": 0.004074,
+        "success": true,
+        "escalated": true,
+        "verification": "VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b",
+          "gemini/gemini-3-flash-preview",
+          "gemini/gemini-3-flash-preview",
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 0.779,
+        "request_id": "ec7c1a1f0c78"
+      },
+      {
+        "id": "doc2",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 10.344,
+        "tokens": 278,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.738,
+        "request_id": "2e044436f73e"
+      },
+      {
+        "id": "doc2",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 21.672,
+        "tokens": 550,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b",
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.738,
+        "request_id": "89a935f8f26f"
+      },
+      {
+        "id": "doc3",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 44.718,
+        "tokens": 468,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.867,
+        "request_id": "093e4e181234"
+      },
+      {
+        "id": "doc3",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 16.922,
+        "tokens": 328,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.702,
+        "request_id": "77ba3caf3486"
+      },
+      {
+        "id": "doc4",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 27.36,
+        "tokens": 351,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.546,
+        "request_id": "ea39ec4da00f"
+      },
+      {
+        "id": "doc4",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 53.031,
+        "tokens": 1552,
+        "tokens_estimated": false,
+        "cost_usd": 0.00207,
+        "success": false,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b",
+          "ollama/gemma3:4b",
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 0.431,
+        "request_id": "6327ca733c26"
+      },
+      {
+        "id": "reason1",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 158.406,
+        "tokens": 604,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 1.0,
+        "request_id": "c37a284ccb93"
+      },
+      {
+        "id": "reason1",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 83.594,
+        "tokens": 501,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 1.0,
+        "request_id": "72ace53f244f"
+      },
+      {
+        "id": "reason2",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 170.562,
+        "tokens": 611,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 0.8,
+        "request_id": "25d47e6ad7c9"
+      },
+      {
+        "id": "reason2",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 157.344,
+        "tokens": 519,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 1.0,
+        "request_id": "0488c429dc79"
+      },
+      {
+        "id": "reason3",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 0.0,
+        "latency_s": 90.547,
+        "tokens": 0,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": false,
+        "escalated": true,
+        "verification": "FAILED",
+        "models": [],
+        "confidence": null,
+        "request_id": "f42ba87802c9"
+      },
+      {
+        "id": "reason3",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 65.609,
+        "tokens": 1398,
+        "tokens_estimated": false,
+        "cost_usd": 0.002048,
+        "success": true,
+        "escalated": false,
+        "verification": "VERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b",
+          "gemini/gemini-3-flash-preview"
+        ],
+        "confidence": 1.0,
+        "request_id": "29a5ce69eb82"
+      },
+      {
+        "id": "reason4",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 74.985,
+        "tokens": 448,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.7,
+        "request_id": "bf9a53289c6d"
+      },
+      {
+        "id": "reason4",
+        "category": "general",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 61.625,
+        "tokens": 450,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": false,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 0.8,
+        "request_id": "ad56804cc40c"
+      },
+      {
+        "id": "rag1",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 11.688,
+        "tokens": 252,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.557,
+        "request_id": "1bb06d842232"
+      },
+      {
+        "id": "rag1",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 14.078,
+        "tokens": 507,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/gemma3:4b",
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.557,
+        "request_id": "86b01aa9da2e"
+      },
+      {
+        "id": "rag2",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 3.922,
+        "tokens": 252,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.604,
+        "request_id": "4b91e75674ec"
+      },
+      {
+        "id": "rag2",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 14.875,
+        "tokens": 510,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b",
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 0.622,
+        "request_id": "3bf781a04b17"
+      },
+      {
+        "id": "rag3",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 3.938,
+        "tokens": 251,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.508,
+        "request_id": "64684617f385"
+      },
+      {
+        "id": "rag3",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 14.093,
+        "tokens": 504,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b",
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 0.508,
+        "request_id": "a515766b85ae"
+      },
+      {
+        "id": "rag4",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "fixed",
+        "quality": 1.0,
+        "latency_s": 6.188,
+        "tokens": 263,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b"
+        ],
+        "confidence": 0.556,
+        "request_id": "63a1667d1d4e"
+      },
+      {
+        "id": "rag4",
+        "category": "document",
+        "trial": 0,
+        "pipeline": "neuroroute",
+        "quality": 1.0,
+        "latency_s": 16.437,
+        "tokens": 527,
+        "tokens_estimated": false,
+        "cost_usd": 0.0,
+        "success": true,
+        "escalated": true,
+        "verification": "UNVERIFIED",
+        "models": [
+          "ollama/qwen2.5-coder:7b",
+          "ollama/gemma3:4b"
+        ],
+        "confidence": 0.547,
+        "request_id": "0f5c7b3ef83e"
+      }
+    ],
+    "token_note": "Token counts are provider-reported where available; rows flag estimated counts."
+  }
+}

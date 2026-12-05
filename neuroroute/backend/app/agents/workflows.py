@@ -290,6 +290,7 @@ class Engine:
                 cited=bool(re.search(r"\[\d+\]", text)), tool_values=calc_values or None,
                 verifier_verdict=verdict, verifier_issues=vissues, search_unavailable=search_unavailable,
                 accept=self.s.accept_threshold, uncertain=self.s.uncertain_threshold,
+                multimodal=bool(a.has_image or a.has_audio),
                 truncated=(gen.finish_reason in ("MAX_TOKENS", "length") if gen.finish_reason is not None
                            else gen.output_tokens >= plan.max_output_tokens * 0.98))
             graph.finish(cid, "COMPLETED", f"{conf.score:.2f} {conf.status}", score=conf.score)

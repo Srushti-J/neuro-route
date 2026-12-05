@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass, field
 
 HEDGE_RE = re.compile(r"\b(i'?m not sure|i cannot|i can't|as an ai|i don'?t know|unable to)\b", re.I)
+SHORT_FACT_RE = re.compile(r"^(what|who|when|where|which|how many|how much)\b", re.I)
 CODE_BLOCK_RE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.S | re.I)
 STOPW = set("the a an of and or to in is are for on with as by it this that be from at which what how write explain".split())
 
@@ -64,7 +65,7 @@ def evaluate(question: str, answer: str, *, category: str, expected_tokens: int,
              retrieved_scores: list[float] | None = None, cited: bool = False,
              tool_values: list[float] | None = None, verifier_verdict: str | None = None,
              verifier_issues: list[str] | None = None, search_unavailable: bool = False,
-             accept: float = 0.70, uncertain: float = 0.50, truncated: bool = False) -> ConfidenceResult:
+             accept: float = 0.70, uncertain: float = 0.50, truncated: bool = False, multimodal: bool = False) -> ConfidenceResult:
     comps: dict[str, float] = {}
     w: dict[str, float] = {}
     issues: list[str] = []
@@ -73,6 +74,18 @@ def evaluate(question: str, answer: str, *, category: str, expected_tokens: int,
     # Relevance: overlap of question keywords with the answer
     qk, ak = _kw(question), _kw(answer)
     comps["relevance"] = min(1.0, len(qk & ak) / max(1, min(len(qk), 5))) if qk else 0.7
+    # Short factual lookups ("What is the capital of France?") are correctly answered tersely ("Paris"),
+    # which shares no vocabulary with the question. Do not read terseness as irrelevance there. Hedged
+    # or refusing answers are still penalised below.
+    short_factual = (category not in ("code", "math") and len(question.split()) <= 12 and bool(SHORT_FACT_RE.match(question.strip()))
+                     and not HEDGE_RE.search(answer) and len(answer.split()) <= 12 and len(answer.split()) >= 1)
+    if short_factual:
+        comps["relevance"] = max(comps["relevance"], 0.7)
+    # Image/audio questions: the answer's vocabulary comes from the media, not the question, and the
+    # user often caps the length ("within 15 words"). Word overlap and length say nothing there.
+    media_answer = multimodal and not HEDGE_RE.search(answer) and len(answer.split()) >= 1
+    if media_answer:
+        comps["relevance"] = max(comps["relevance"], 0.7)
     w["relevance"] = 0.25
     if comps["relevance"] < 0.5:
         issues.append("Answer shares little vocabulary with the question.")
@@ -80,6 +93,8 @@ def evaluate(question: str, answer: str, *, category: str, expected_tokens: int,
     # Completeness: length vs expectation, hedging, truncation
     words = len(answer.split())
     target = min(150, max(12, expected_tokens * 0.15))
+    if short_factual or media_answer:
+        target = 1   # a one-word factual answer is complete
     comp = min(1.0, words / target)
     if HEDGE_RE.search(answer):
         comp *= 0.6
@@ -87,7 +102,7 @@ def evaluate(question: str, answer: str, *, category: str, expected_tokens: int,
     if truncated:
         comp *= 0.6
         issues.append("Answer appears truncated by the token limit.")
-    if words < 8:
+    if words < 8 and not (short_factual or media_answer):
         issues.append("Answer is very short.")
     comps["completeness"], w["completeness"] = comp, 0.25
     if comp < 0.6:
